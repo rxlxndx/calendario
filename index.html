@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendario Menstrual</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#ff69b4">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Mi Calendario</h1>
+        
+        <!-- Predicción -->
+        <div class="prediction-card" id="predictionCard">
+            <div class="prediction-content">
+                <span class="prediction-icon">🔮</span>
+                <div class="prediction-text">
+                    <strong>Próximo período estimado:</strong>
+                    <span id="nextPeriod">Registra más ciclos</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Estadísticas -->
+        <div class="stats-toggle">
+            <button onclick="toggleStats()">📊 Ver Estadísticas</button>
+        </div>
+        
+        <div class="stats-panel" id="statsPanel" style="display: none;">
+            <h3>Estadísticas</h3>
+            <div class="stat-item">
+                <span>Duración promedio del ciclo:</span>
+                <strong id="avgCycle">-</strong>
+            </div>
+            <div class="stat-item">
+                <span>Duración promedio del período:</span>
+                <strong id="avgPeriod">-</strong>
+            </div>
+            <div class="stat-item">
+                <span>Último período:</span>
+                <strong id="lastPeriod">-</strong>
+            </div>
+            <div class="stat-item">
+                <span>Total días registrados:</span>
+                <strong id="totalDays">0</strong>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button onclick="prevMonth()">◀</button>
+            <h2 id="currentMonth"></h2>
+            <button onclick="nextMonth()">▶</button>
+        </div>
+
+        <div id="calendar"></div>
+
+        <div class="legend">
+            <div class="legend-item">
+                <span class="box menstruation"></span> Menstruación
+            </div>
+            <div class="legend-item">
+                <span class="box activity"></span> Actividad sexual
+            </div>
+            <div class="legend-item">
+                <span class="box prediction"></span> Período estimado
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para notas -->
+    <div class="modal" id="noteModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Nota del día <span id="modalDate"></span></h3>
+                <button class="close-btn" onclick="closeModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <label>Síntomas:</label>
+                <div class="symptoms">
+                    <button class="symptom-btn" onclick="toggleSymptom('dolor')">😣 Dolor</button>
+                    <button class="symptom-btn" onclick="toggleSymptom('cansancio')">😴 Cansancio</button>
+                    <button class="symptom-btn" onclick="toggleSymptom('ansiedad')">😰 Ansiedad</button>
+                    <button class="symptom-btn" onclick="toggleSymptom('flujo')">💧 Flujo abundante</button>
+                </div>
+                
+                <label>Estado de ánimo:</label>
+                <div class="moods">
+                    <button class="mood-btn" onclick="setMood('feliz')">😊</button>
+                    <button class="mood-btn" onclick="setMood('triste')">😢</button>
+                    <button class="mood-btn" onclick="setMood('enojada')">😠</button>
+                    <button class="mood-btn" onclick="setMood('neutral')">😐</button>
+                </div>
+                
+                <label>Notas personales:</label>
+                <textarea id="noteText" placeholder="Escribe aquí..." rows="4"></textarea>
+                
+                <button class="save-btn" onclick="saveNote()">Guardar Nota</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
